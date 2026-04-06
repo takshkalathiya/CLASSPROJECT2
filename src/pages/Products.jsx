@@ -51,7 +51,7 @@ function Products() {
     } else if (sort === 'high') {
       result.sort((a, b) => b.price - a.price);
     } else if (sort === 'rating') {
-      result.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      result.sort((a, b) => (b.rating?.rate || 0) - (a.rating?.rate || 0));
     }
 
     setFilteredProducts(result);

@@ -131,6 +131,7 @@
 .card__btn--added:hover {
   background: var(--accent-subtle);
 }
+
 .card__wishlist-btn {
   background: none;
   border: none;
@@ -139,6 +140,7 @@
   margin-left: 8px;
   transition: transform 0.2s;
 }
+
 .card__wishlist-btn:hover {
   transform: scale(1.1);
 }

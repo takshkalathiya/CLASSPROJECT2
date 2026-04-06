@@ -34,6 +34,7 @@ function WishlistProvider({ children }) {
   return (
     <WishlistContext.Provider value={{
       wishlistItems,
+      setWishlistItems,
       addToWishlist,
       removeFromWishlist,
       isInWishlist,

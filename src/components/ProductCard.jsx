@@ -5,7 +5,7 @@ import { WishlistContext } from '../context/WishlistContext';
 import './ProductCard.css';
 
 function renderStars(rating) {
-  const full = Math.round(rating);
+  const full = Math.round(rating || 0);
   return '★'.repeat(full) + '☆'.repeat(5 - full);
 }
 
@@ -23,7 +23,9 @@ function ProductCard({ product }) {
       const found = prev.find(item => item.id === product.id);
       if (found) {
         return prev.map(item =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
         );
       }
       return [...prev, { ...product, quantity: 1 }];
@@ -40,31 +42,55 @@ function ProductCard({ product }) {
   };
 
   return (
-    <div className="card" onClick={() => navigate(`/products/${product.id}`)}>
+    <div
+      className="card"
+      onClick={() => navigate(`/products/${product.id}`)}
+    >
+      {/* IMAGE */}
       <div className="card__image-wrap">
         <span className="card__category">{product.category}</span>
-        <img src={product.images?.[0] || product.image} alt={product.title} loading="lazy" />
+
+        <img
+          src={product.thumbnail}
+          alt={product.title}
+          loading="lazy"
+          onError={(e) => {
+            e.target.src = "https://via.placeholder.com/300?text=No+Image";
+          }}
+        />
       </div>
 
+      {/* BODY */}
       <div className="card__body">
         <p className="card__title">{product.title}</p>
 
+        {/* RATING */}
         {product.rating && (
           <div className="card__rating">
-            <span className="card__stars">{renderStars(product.rating)}</span>
-            <span>({product.ratingCount || '—'})</span>
+            <span className="card__stars">
+              {renderStars(product.rating)}
+            </span>
           </div>
         )}
 
+        {/* FOOTER */}
         <div className="card__footer">
-          <span className="card__price">₹{product.price}</span>
+          <span className="card__price">
+            ${product.price.toFixed(2)}
+          </span>
+
           <div>
             <button
-              className={`card__btn ${isInCart ? 'card__btn--added' : 'card__btn--add'}`}
+              className={`card__btn ${
+                isInCart ? 'card__btn--added' : 'card__btn--add'
+              }`}
               onClick={addToCart}
             >
-              {isInCart ? `In Cart (${existingItem.quantity})` : '+ Add'}
+              {isInCart
+                ? `In Cart (${existingItem.quantity})`
+                : '+ Add'}
             </button>
+
             <button
               className="card__wishlist-btn"
               onClick={toggleWishlist}

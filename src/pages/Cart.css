@@ -46,7 +46,6 @@
   align-items: start;
 }
 
-/* Cart Items */
 .cart__items {
   display: flex;
   flex-direction: column;
@@ -210,7 +209,6 @@
 
 .cart__continue:hover { color: var(--text-primary); }
 
-/* Summary */
 .cart__summary {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -306,7 +304,6 @@
   gap: 8px;
 }
 
-/* Empty State */
 .cart-empty {
   display: flex;
   flex-direction: column;

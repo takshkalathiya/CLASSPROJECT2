@@ -115,14 +115,15 @@
   animation: pop 0.2s ease;
 }
 
-@keyframes pop {
-  0%   { transform: scale(0.5); }
-  70%  { transform: scale(1.2); }
-  100% { transform: scale(1); }
-}
 .navbar__wishlist-link {
   font-size: 20px;
   display: flex;
   align-items: center;
   margin-right: 16px;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.5); }
+  70%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
 }

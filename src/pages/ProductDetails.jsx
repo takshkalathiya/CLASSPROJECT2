@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
+import { WishlistContext } from '../context/WishlistContext';
 import './ProductDetails.css';
 
 function renderStars(rating) {
@@ -12,6 +13,7 @@ function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { cartItems, setCartItems } = useContext(CartContext);
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useContext(WishlistContext);
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -43,11 +45,19 @@ function ProductDetails() {
       const found = prev.find(item => item.id === product.id);
       if (found) {
         return prev.map(item =>
-          item.id === product.id ? { ...item, quantity: item.quantity + qty } : item
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
       return [...prev, { ...product, quantity: qty }];
     });
+  };
+
+  const toggleWishlist = () => {
+    if (isInWishlist(product.id)) {
+      removeFromWishlist(product.id);
+    } else {
+      addToWishlist(product);
+    }
   };
 
   if (loading) {
@@ -88,7 +98,7 @@ function ProductDetails() {
       <div className="pd__layout">
         <div className="pd__image-wrap">
           <span className="pd__category">{product.category}</span>
-          <img className="pd__image" src={product.images?.[0] || product.image} alt={product.title} />
+          <img className="pd__image" src={product.images[0]} alt={product.title} />
         </div>
 
         <div className="pd__info">
@@ -96,14 +106,14 @@ function ProductDetails() {
 
           {product.rating && (
             <div className="pd__rating">
-              <span className="pd__stars">{renderStars(product.rating)}</span>
+              <span className="pd__stars">{renderStars(product.rating.rate)}</span>
               <span className="pd__rating-text">
-                {product.rating} / 5
+                {product.rating.rate} — {product.rating.count} reviews
               </span>
             </div>
           )}
 
-          <p className="pd__price">₹{product.price}</p>
+          <p className="pd__price">${product.price.toFixed(2)}</p>
 
           <p className="pd__desc">{product.description}</p>
 
@@ -126,6 +136,9 @@ function ProductDetails() {
             </button>
             <button className="pd__cart-btn" onClick={() => navigate('/cart')}>
               View Cart
+            </button>
+            <button className="pd__wishlist-btn" onClick={toggleWishlist}>
+              {isInWishlist(product.id) ? '❤️ Remove from Wishlist' : '🤍 Add to Wishlist'}
             </button>
           </div>
 

@@ -28,10 +28,9 @@ function Checkout() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simulate order placement
     alert('Order placed successfully!');
-    setCartItems([]); // clear cart
-    navigate('/'); // redirect to home
+    setCartItems([]);
+    navigate('/');
   };
 
   if (cartItems.length === 0) {
@@ -70,20 +69,20 @@ function Checkout() {
           {cartItems.map(item => (
             <div key={item.id} className="checkout__item">
               <span>{item.title.substring(0, 30)} x{item.quantity}</span>
-              <span>₹{(item.price * item.quantity).toFixed(2)}</span>
+              <span>${(item.price * item.quantity).toFixed(2)}</span>
             </div>
           ))}
           <div className="checkout__total">
             <span>Subtotal</span>
-            <span>₹{subtotal.toFixed(2)}</span>
+            <span>${subtotal.toFixed(2)}</span>
           </div>
           <div className="checkout__total">
             <span>Shipping</span>
-            <span>{shipping === 0 ? 'Free' : `₹${shipping}`}</span>
+            <span>{shipping === 0 ? 'Free' : `$${shipping}`}</span>
           </div>
           <div className="checkout__grand-total">
             <span>Total</span>
-            <span>₹{total.toFixed(2)}</span>
+            <span>${total.toFixed(2)}</span>
           </div>
         </div>
       </div>
